@@ -1,6 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Xaxhi Industry Website geladen.");
 
+  // Setzt das aktuelle Jahr in den Footer
+  const aktuellesJahr = new Date().getFullYear();
+  document.getElementById("jahr").textContent = aktuellesJahr;
+
   const toggle = document.getElementById("menu-toggle");
   const nav = document.getElementById("fullscreen-nav");
 
@@ -194,10 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
-  const aktuellesJahr = new Date().getFullYear();
-  document.getElementById("jahr").textContent = aktuellesJahr;
-
 }
 );
 
