@@ -18,32 +18,44 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       name: "Rejan „Rojo“ Memeti",
       bild: "Bilder/Rejan-kappe-2.png",
-      text: "Still, ruhig, analytisch – bis er den Code sieht, der nicht läuft. Dann wird's persönlich. Zwischen Kabelsalat und Chaos: immer die stabilste Verbindung der Gruppe."
+      text: "Still, ruhig, analytisch – bis er den Code sieht, der nicht läuft. Dann wird's persönlich. Zwischen Kabelsalat und Chaos: immer die stabilste Verbindung der Gruppe.",
+      instagram: "https://www.instagram.com/rejan.sk1/",
+      tiktok: "https://www.tiktok.com/@erdapossible"
     },
     {
       name: "Ahmed „Xhaxh“ Shabani",
       bild: "Bilder/ahmed2.jpg",
-      text: "1.90 Albaner joggt rückwärts nach Frauenfeld, schreit dabei ‚Messi ist mein Vater!‘ und verkauft dabei imaginäre Döner. Sein linker Schuh spielt besser Fußball als du – und der hat nicht mal Schnürsenkel"
+      text: "1.90 Albaner joggt rückwärts nach Frauenfeld, schreit dabei ‚Messi ist mein Vater!‘ und verkauft dabei imaginäre Döner. Sein linker Schuh spielt besser Fußball als du – und der hat nicht mal Schnürsenkel",
+      instagram: "https://www.instagram.com/ahmed.shabanii/",
+      tiktok: "https://www.tiktok.com/@xhaxhi.merson"
     },
     {
       name: "Amar „Daja“ Sulajmani",
       bild: "Bilder/Amar.jpg",
-      text: "Gibt Ratschläge, die klingen wie Mafia-Weisheiten. 'Vertrau mir, Bruder.'"
+      text: "Gibt Ratschläge, die klingen wie Mafia-Weisheiten. 'Vertrau mir, Bruder.'",
+      instagram: "https://www.instagram.com/amar.sulajmani/",
+      tiktok: "https://www.tiktok.com/@amar.sulajmani_"
     },
     {
       name: "Ijad „Pablo“ Isufi",
       bild: "Bilder/Ijad.jpg",
-      text: "Hauptberuflich Meme-Dealer. Nebenberuflich verloren im GPS."
+      text: "Hauptberuflich Meme-Dealer. Nebenberuflich verloren im GPS.",
+      instagram: "https://www.instagram.com/ijad.isufi77/",
+      tiktok: "https://www.tiktok.com/@ijad770"
     },
     {
       name: "Rahmetulla „Boomer“ Muradi",
       bild: "Bilder/Rahmetulla.jpg",
-      text: "Technisch gesehen jung, aber innerlich Jahrgang 1965."
+      text: "Technisch gesehen jung, aber innerlich Jahrgang 1965.",
+      instagram: "https://www.instagram.com/rejan.sk1/",
+      tiktok: "https://www.tiktok.com/@USERNAME"
     },
     {
       name: "Ermal „Mali“ Ademi",
       bild: "Bilder/Ermal.jpg",
-      text: "Kennt mehr Vornamen als dein Kontaktbuch. Bei ihm vibriert das Handy öfter als der Gruppenchat – und das ist keine Übertreibung."
+      text: "Kennt mehr Vornamen als dein Kontaktbuch. Bei ihm vibriert das Handy öfter als der Gruppenchat – und das ist keine Übertreibung.",
+      instagram: "https://www.instagram.com/mali.gv7/",
+      tiktok: "https://www.tiktok.com/@malixuser2"
     },
     {
       name: "Altin „Tini“ Limani",
@@ -68,20 +80,42 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       name: "Sertan „Abi“ Serpek",
       bild: "Bilder/abi-kante.jpeg",
-      text: "Ist da, redet wenig, trifft immer. In Fifa und im Leben. Man vermutet das er auch Knieprobleme wegen seiner unglaublichen Spielerkarriere hat."
+      text: "Ist da, redet wenig, trifft immer. In Fifa und im Leben. Man vermutet das er auch Knieprobleme wegen seiner unglaublichen Spielerkarriere hat.",
+      instagram: "https://www.instagram.com/ardaguler/",
+      tiktok: "https://www.tiktok.com/@excoachokan"
     }
   ];
 
   // Zeigt ein Mitglied an (falls vorhanden)
   window.zeigeMitglied = function (index) {
-    const mitglied = mitglieder[index];
-    document.getElementById("mitglied-bild").src = mitglied.bild;
-    document.getElementById("mitglied-bild").alt = mitglied.name;
-    document.getElementById("mitglied-text").innerHTML = `
-      <h3>${mitglied.name}</h3>
-      <p>${mitglied.text}</p>
-    `;
-  };
+  const mitglied = mitglieder[index];
+
+  document.getElementById("mitglied-bild").src = mitglied.bild;
+  document.getElementById("mitglied-bild").alt = mitglied.name;
+
+  document.getElementById("mitglied-text").innerHTML = `
+    <h3>${mitglied.name}</h3>
+    <p>${mitglied.text}</p>
+
+    <div class="social-links">
+
+      ${mitglied.instagram ? `
+        <a href="${mitglied.instagram}" target="_blank"
+           rel="noopener noreferrer" class="social-instagram">
+          Instagram
+        </a>
+      ` : ""}
+
+      ${mitglied.tiktok ? `
+        <a href="${mitglied.tiktok}" target="_blank"
+           rel="noopener noreferrer" class="social-tiktok">
+          TikTok
+        </a>
+      ` : ""}
+
+    </div>
+  `;
+};
 
   // Memories-Seite automatisch laden
     // Memories – Galerie

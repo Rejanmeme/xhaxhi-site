@@ -717,3 +717,38 @@ footer {
     right: 8px;
   }
 }
+
+/* Mitglieder – Social Media */
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+}
+
+.social-instagram {
+  background: linear-gradient(
+    45deg, #f09433, #dc2743, #bc1888
+  );
+}
+
+.social-tiktok {
+  background: #111;
+}
