@@ -530,99 +530,102 @@ footer {
   letter-spacing: 0.5px;
 }
 
-/* =========================
-   MEMORIES PAGE
-   ========================= */
+/* ==========================================
+   MEMORIES
+   ========================================== */
 
-.memories-section {
+.memories-heading {
   text-align: center;
-}
-
-
-.memories-section p {
+  padding: 40px 0;
   margin-bottom: 30px;
-  color: #333;
 }
 
-/* =========================
-   MEMORIES – Masonry Layout
-   ========================= */
+.memories-heading span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: #888;
+}
+
+.memories-heading h1 {
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  margin: 10px 0;
+}
+
+.memories-heading p {
+  color: #777;
+  font-size: 18px;
+}
+
+/* Bildergalerie */
 
 .memories-grid {
-  columns: 4 220px;
-  column-gap: 18px;
-  margin-top: 35px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .memory-card {
-  display: inline-block;
-  width: 100%;
-  margin-bottom: 18px;
-  background: #fff;
-  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  background: #ededed;
+  border: none;
+  padding: 0;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 8px 22px rgba(0,0,0,0.10);
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  break-inside: avoid;
-}
-
-.memory-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 35px rgba(0,0,0,0.18);
+  transition: transform 0.3s ease;
 }
 
 .memory-card img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
-  object-fit: unset;
 }
 
-/* Erstes Bild gross als Highlight */
-.memory-card:nth-child(1) {
-  grid-column: span 2;
-  grid-row: span 2;
+.memory-card:hover {
+  transform: translateY(-4px);
 }
 
-/* Einige Bilder etwas breiter für modernen Look */
-.memory-card:nth-child(4),
-.memory-card:nth-child(8),
-.memory-card:nth-child(13),
-.memory-card:nth-child(18) {
-  grid-column: span 2;
-}
+/* Mehr Bilder anzeigen */
 
 .load-more-wrapper {
   text-align: center;
-  margin-top: 35px;
+  margin-top: 40px;
+}
+
+#memories-count {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 15px;
 }
 
 .load-more-btn {
-  background-color: #111;
-  color: #fff;
+  background: #111;
+  color: white;
   border: none;
-  padding: 14px 28px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 700;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 15px;
   cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.25s ease;
+  transition: background 0.2s ease;
 }
 
 .load-more-btn:hover {
-  background-color: #e63946;
-  transform: translateY(-2px);
+  background: #e63946;
 }
 
-/* Lightbox */
+/* Vollbildmodus */
+
 .memory-lightbox {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.92);
+  inset: 0;
+  background: rgba(0,0,0,0.96);
   display: none;
   justify-content: center;
   align-items: center;
@@ -634,58 +637,83 @@ footer {
 }
 
 .memory-lightbox img {
-  max-width: 90%;
-  max-height: 85%;
-  border-radius: 14px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  max-width: 85%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
-.lightbox-close {
-  position: absolute;
-  top: 25px;
-  right: 35px;
-  color: #fff;
-  font-size: 42px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
+.lightbox-close,
 .lightbox-arrow {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   background: rgba(255,255,255,0.15);
   color: white;
   border: none;
-  font-size: 42px;
-  padding: 16px 22px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
+  font-size: 25px;
   cursor: pointer;
-  transition: background 0.25s ease;
+  z-index: 1;
 }
 
-.lightbox-arrow:hover {
-  background: rgba(255,255,255,0.3);
+.lightbox-close {
+  top: 20px;
+  right: 20px;
+}
+
+.lightbox-arrow {
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .lightbox-prev {
-  left: 30px;
+  left: 20px;
 }
 
 .lightbox-next {
-  right: 30px;
+  right: 20px;
 }
 
+#lightbox-counter {
+  position: absolute;
+  bottom: 25px;
+  color: white;
+  font-size: 15px;
+}
+
+/* Mobile */
+
 @media screen and (max-width: 768px) {
+
+  .memories-heading {
+    padding: 20px 0;
+  }
+
   .memories-grid {
-    columns: 2 150px;
-    column-gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .memory-card {
-    margin-bottom: 12px;
-    border-radius: 14px;
+    border-radius: 10px;
+  }
+
+  .memory-lightbox img {
+    max-width: 100%;
+  }
+
+  .lightbox-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
   }
 }
-
-
